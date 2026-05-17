@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Premium Task Management</title>
+  
+  <!-- Google Fonts - Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-main">
+        <div class="branding">
+          <div class="logo-icon">
+            <i data-lucide="check-square" class="brand-svg"></i>
+          </div>
+          <div>
+            <h1>TaskFlow</h1>
+            <p class="subtitle" id="current-date">Sunday, May 17</p>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="app-content">
+      
+      <!-- Stats / Progress Section -->
+      <section class="stats-section card glass">
+        <div class="stats-header">
+          <div class="stats-text">
+            <h2>Your Progress</h2>
+            <p id="stats-summary" class="stats-summary">No tasks created yet</p>
+          </div>
+          <div class="stats-percent" id="stats-percent">0%</div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="motivation-quote" id="motivation-quote">
+          Ready to start your day? Let's add some tasks!
+        </div>
+      </section>
+
+      <!-- Task Creator Form Card -->
+      <section class="creator-section card glass">
+        <form id="task-form" autocomplete="off">
+          <div class="input-wrapper">
+            <i data-lucide="plus-circle" class="input-icon"></i>
+            <input type="text" id="task-input" placeholder="What needs to be done?" required aria-label="New Task Input">
+          </div>
+          
+          <div class="task-meta-selectors">
+            <!-- Category Selector -->
+            <div class="selector-group">
+              <label for="task-category">Category</label>
+              <div class="custom-select-wrapper">
+                <i data-lucide="tag" class="select-icon"></i>
+                <select id="task-category" class="custom-select">
+                  <option value="personal">Personal</option>
+                  <option value="work">Work</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="health">Health</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Priority Selector -->
+            <div class="selector-group">
+              <label>Priority</label>
+              <div class="priority-radio-group">
+                <label class="priority-label low">
+                  <input type="radio" name="task-priority" value="low" checked>
+                  <span class="priority-badge">Low</span>
+                </label>
+                <label class="priority-label medium">
+                  <input type="radio" name="task-priority" value="medium">
+                  <span class="priority-badge">Medium</span>
+                </label>
+                <label class="priority-label high">
+                  <input type="radio" name="task-priority" value="high">
+                  <span class="priority-badge">High</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>Add Task</span>
+            <i data-lucide="plus" class="btn-icon"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- Filters & Search Section -->
+      <section class="filter-section glass">
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search tasks..." aria-label="Search Tasks">
+        </div>
+        
+        <div class="filter-controls">
+          <!-- Filter Tabs -->
+          <div class="filter-tabs" id="filter-tabs">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="active">Active</button>
+            <button class="tab-btn" data-filter="completed">Completed</button>
+          </div>
+          
+          <!-- Dropdown Filter for quick tag separation -->
+          <div class="advanced-filters">
+            <select id="category-filter" class="filter-dropdown" aria-label="Filter by Category">
+              <option value="all">All Categories</option>
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="shopping">Shopping</option>
+              <option value="health">Health</option>
+              <option value="other">Other</option>
+            </select>
+            
+            <select id="priority-filter" class="filter-dropdown" aria-label="Filter by Priority">
+              <option value="all">All Priorities</option>
+              <option value="low">Low Priority</option>
+              <option value="medium">Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="list-section">
+        <div class="list-header">
+          <h3 id="list-title">My Tasks</h3>
+          <button id="clear-completed" class="text-btn hide" aria-label="Clear Completed Tasks">
+            <i data-lucide="trash-2" class="text-btn-icon"></i>
+            <span>Clear Completed</span>
+          </button>
+        </div>
+
+        <!-- Task List -->
+        <ul id="task-list" class="task-list">
+          <!-- Dynamically populated via Javascript -->
+        </ul>
+
+        <!-- Empty State Placeholder -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon-wrapper">
+            <i data-lucide="clipboard-list" class="empty-icon"></i>
+          </div>
+          <h4>All Caught Up!</h4>
+          <p>No tasks found matching your filter criteria. Go ahead and add some new tasks to get organized.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Designed with <i data-lucide="heart" class="heart-icon"></i> as a Premium TaskFlow App</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript Module -->
+  <script src="app.js"></script>
+</body>
+</html>
